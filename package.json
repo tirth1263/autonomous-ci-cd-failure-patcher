@@ -1,0 +1,52 @@
+{
+  "name": "autonomous-ci-cd-failure-patcher",
+  "version": "1.0.0",
+  "description": "A Firebase-backed dashboard and GitHub Action that turns failed CI/CD runs into verified pull requests.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tirth1263/autonomous-ci-cd-failure-patcher.git"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run build:action && tsc -b && vite build",
+    "build:web": "tsc -b && vite build",
+    "build:action": "esbuild action/src/index.ts --bundle --platform=node --target=node20 --format=esm --outfile=action/dist/index.js",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "preview": "vite preview",
+    "emulators": "firebase emulators:start --only auth,firestore,storage,hosting",
+    "deploy": "npm run build && firebase deploy --only hosting,firestore:rules,storage"
+  },
+  "dependencies": {
+    "@actions/core": "^3.0.1",
+    "@actions/github": "^9.1.1",
+    "adm-zip": "^0.5.17",
+    "clsx": "^2.1.1",
+    "firebase": "^12.14.0",
+    "lucide-react": "^1.17.0",
+    "openai": "^6.41.0",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/adm-zip": "^0.5.8",
+    "@types/node": "^24.12.4",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "esbuild": "^0.28.0",
+    "eslint": "^10.3.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.6.0",
+    "jsdom": "^29.1.1",
+    "tsx": "^4.22.4",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.59.2",
+    "vite": "^8.0.12",
+    "vitest": "^4.1.8"
+  }
+}

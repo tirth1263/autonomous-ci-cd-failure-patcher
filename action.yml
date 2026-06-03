@@ -1,0 +1,70 @@
+name: "gh-fix-patcher"
+description: "Autonomously turns failed CI/CD logs into a verified patch pull request."
+author: "tirth1263"
+branding:
+  icon: "git-pull-request"
+  color: "blue"
+
+inputs:
+  github-token:
+    description: "GitHub token with actions:read, contents:write, and pull-requests:write."
+    required: true
+    default: "${{ github.token }}"
+  openai-api-key:
+    description: "OpenAI API key used by Codex to generate a patch."
+    required: true
+  model:
+    description: "OpenAI model to use for patch generation."
+    required: false
+    default: "gpt-5"
+  failure-log-path:
+    description: "Optional local path to a failure log. If omitted, workflow_run logs are downloaded."
+    required: false
+  affected-paths:
+    description: "Comma or newline separated list of files to include in the Codex prompt."
+    required: false
+  verify-command:
+    description: "Command that must pass before the pull request is opened."
+    required: false
+    default: "npm test"
+  base-branch:
+    description: "Pull request base branch."
+    required: false
+    default: "main"
+  branch-prefix:
+    description: "Prefix for autonomous patch branches."
+    required: false
+    default: "gh-fix-patcher"
+  firebase-project-id:
+    description: "Firebase project used when use-firebase-emulators is true."
+    required: false
+  use-firebase-emulators:
+    description: "Run verification through firebase emulators:exec when firebase.json exists."
+    required: false
+    default: "true"
+  dry-run:
+    description: "Apply and verify the patch without committing or opening a PR."
+    required: false
+    default: "false"
+  max-files:
+    description: "Maximum affected files to include in the Codex prompt."
+    required: false
+    default: "18"
+  pr-title:
+    description: "Title for the generated pull request."
+    required: false
+    default: "fix: autonomous CI/CD failure patch"
+
+outputs:
+  pull-request-url:
+    description: "URL of the opened pull request."
+  branch:
+    description: "Branch pushed by the action."
+  confidence:
+    description: "Codex confidence score from 0 to 100."
+  analysis:
+    description: "Codex analysis summary."
+
+runs:
+  using: "node20"
+  main: "action/dist/index.js"
